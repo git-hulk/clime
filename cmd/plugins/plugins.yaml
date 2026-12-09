@@ -1,10 +1,9 @@
-# Default plugins to install via `clime plugin init`.
+# Plugin catalog for `clime init`.
 # Each entry specifies a plugin name and optionally a repo or script source.
 # If repo is omitted, the default convention (git-hulk/clime-<name>) is used.
 #
-# Plugins with no tags are installed by default.
-# Plugins with tags are only installed when matching tags are specified
-# via `clime init --tags <tag1>,<tag2>`.
+# Use the default tag to include a plugin in a plain `clime init`.
+# With `clime init --tags <tag1>,<tag2>`, plugins matching either tag are installed.
 #
 # Format:
 #   - name: <plugin-name>
@@ -19,6 +18,7 @@ plugins:
 #    description: Manage user accounts
 #    script: https://{YOUR_INSTALL_SCRIPT_URL}/install.sh
 #    binary_path: ~/.local/bin/clime-account
+#    tags: [default]
 #  - name: email-tools
 #    description: Parse and process email messages
 #    repo: git-hulk/clime-email-tools

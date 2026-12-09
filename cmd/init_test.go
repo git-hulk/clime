@@ -10,10 +10,11 @@ import (
 
 func TestFilterPluginsByTags(t *testing.T) {
 	plugins := []plugin.Plugin{
-		{Name: "core"}, // untagged
-		{Name: "devops-tool", Tags: []string{"devops"}},    // single tag
-		{Name: "email", Tags: []string{"devops", "email"}}, // multi tag
-		{Name: "infra", Tags: []string{"infra"}},           // single tag
+		{Name: "untagged"},
+		{Name: "core", Tags: []string{"default"}},
+		{Name: "devops-tool", Tags: []string{"devops"}},      // single tag
+		{Name: "email", Tags: []string{"devops", "default"}}, // multi tag
+		{Name: "infra", Tags: []string{"infra"}},             // single tag
 	}
 
 	tests := []struct {
@@ -22,39 +23,39 @@ func TestFilterPluginsByTags(t *testing.T) {
 		wantName []string
 	}{
 		{
-			name:     "nil tags installs only untagged",
-			tags:     nil,
-			wantName: []string{"core"},
+			name:     "init without flags selects default plugins",
+			tags:     initTags,
+			wantName: []string{"core", "email"},
 		},
 		{
-			name:     "empty tags installs only untagged",
+			name:     "empty tags select no plugins",
 			tags:     []string{},
-			wantName: []string{"core"},
+			wantName: nil,
 		},
 		{
 			name:     "single matching tag",
 			tags:     []string{"devops"},
-			wantName: []string{"core", "devops-tool", "email"},
+			wantName: []string{"devops-tool", "email"},
 		},
 		{
 			name:     "multiple tags OR matching",
 			tags:     []string{"devops", "infra"},
-			wantName: []string{"core", "devops-tool", "email", "infra"},
+			wantName: []string{"devops-tool", "email", "infra"},
 		},
 		{
-			name:     "no matching tag returns only untagged",
+			name:     "no matching tag selects no plugins",
 			tags:     []string{"nonexistent"},
-			wantName: []string{"core"},
+			wantName: nil,
 		},
 		{
 			name:     "whitespace in tags is trimmed",
 			tags:     []string{" devops "},
-			wantName: []string{"core", "devops-tool", "email"},
+			wantName: []string{"devops-tool", "email"},
 		},
 		{
 			name:     "empty string tag is ignored",
 			tags:     []string{""},
-			wantName: []string{"core"},
+			wantName: nil,
 		},
 	}
 
