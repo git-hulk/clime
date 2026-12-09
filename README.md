@@ -80,11 +80,12 @@ Installing without a version uses the saved version, or `latest` for a new sourc
 
 ## Team setup
 
-Bootstrap CLI plugins from a shared manifest:
+Add `default` to a plugin's `tags` list in the shared manifest to include it in `clime init`.
 
 ```sh
 clime init                                 # saved source or built-in defaults
 clime init https://example.com/tools.yaml   # use and remember your team's manifest
+clime init --tags devops                    # install only plugins tagged devops
 ```
 
 Share a `skills.yaml` separately and apply it with `clime skills sync --manifest ./skills.yaml`.

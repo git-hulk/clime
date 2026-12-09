@@ -17,15 +17,15 @@ var defaultPlugins = []plugin.Plugin{}
 var initTags []string
 
 func init() {
-	initCmd.Flags().StringSliceVar(&initTags, "tags", nil,
-		"Install tagged plugins matching these tags (comma-separated); untagged plugins are always installed, tagged plugins require matching tags")
+	initCmd.Flags().StringSliceVar(&initTags, "tags", []string{"default"},
+		"Install plugins matching any of these tags (comma-separated)")
 	rootCmd.AddCommand(initCmd)
 }
 
 var initCmd = &cobra.Command{
 	Use:   "init [url|path]",
 	Short: "Install default plugins",
-	Long: `Downloads and installs the organization's default set of plugins.
+	Long: `Installs plugins tagged "default". Use --tags to select other tags.
 
 If a URL is provided, the plugin list is fetched from that remote YAML file and
 remembered for future runs.
@@ -61,7 +61,7 @@ plugin list when no URL has been recorded.`,
 		plugins = plugin.FilterByTags(plugins, initTags)
 
 		if len(plugins) == 0 {
-			terminal.Warning("No default plugins configured.")
+			terminal.Warning("No plugins match the selected tags.")
 			return nil
 		}
 

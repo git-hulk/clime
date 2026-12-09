@@ -65,10 +65,7 @@ func CategorizeForInit(plugins []Plugin, manifest *Manifest) (toInstall, toReins
 	return
 }
 
-// FilterByTags returns plugins that should be installed based on the given
-// tags. Untagged plugins are always included. Tagged plugins are only included
-// if tags are provided and they share at least one tag with the provided list.
-// If no tags are specified, tagged plugins are skipped.
+// FilterByTags returns plugins that share at least one of the requested tags.
 func FilterByTags(plugins []Plugin, tags []string) []Plugin {
 	tagSet := make(map[string]bool, len(tags))
 	for _, tag := range tags {
@@ -80,10 +77,6 @@ func FilterByTags(plugins []Plugin, tags []string) []Plugin {
 
 	filtered := make([]Plugin, 0, len(plugins))
 	for _, pluginConfig := range plugins {
-		if len(pluginConfig.Tags) == 0 {
-			filtered = append(filtered, pluginConfig)
-			continue
-		}
 		for _, pluginTag := range pluginConfig.Tags {
 			if tagSet[strings.TrimSpace(pluginTag)] {
 				filtered = append(filtered, pluginConfig)
